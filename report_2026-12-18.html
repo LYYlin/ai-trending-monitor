@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub AI 热点日报 - 2026-12-18</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f6f8fa;
+    color: #1f2328;
+    line-height: 1.6;
+    padding: 20px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* 顶部概览 */
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(102,126,234,0.2);
+  }
+  .header h1 { font-size: 28px; margin-bottom: 8px; }
+  .header .date { font-size: 14px; opacity: 0.9; }
+  .stats-bar {
+    display: flex;
+    gap: 32px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .stat-item {
+    background: rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 12px 20px;
+    backdrop-filter: blur(4px);
+  }
+  .stat-item .num { font-size: 24px; font-weight: 700; }
+  .stat-item .label { font-size: 12px; opacity: 0.85; }
+
+  /* 板块 */
+  .section {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .count {
+    font-size: 13px;
+    font-weight: 400;
+    color: #656d76;
+    background: #eaeef2;
+    border-radius: 12px;
+    padding: 2px 10px;
+  }
+
+  /* 项目卡片 */
+  .repo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .repo-card {
+    border: 1px solid #d0d7de;
+    border-radius: 12px;
+    padding: 16px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+  }
+  .repo-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-color: #0969da;
+  }
+  .repo-card .name {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .repo-card .name a {
+    color: #0969da;
+    text-decoration: none;
+  }
+  .repo-card .name a:hover { text-decoration: underline; }
+  .repo-card .desc {
+    font-size: 13px;
+    color: #656d76;
+    margin-bottom: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 38px;
+  }
+  .repo-card .meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: #656d76;
+    margin-top: auto;
+    flex-wrap: wrap;
+  }
+  .repo-card .meta .lang {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .repo-card .meta .lang-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .repo-card .stars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 600;
+    color: #1f2328;
+  }
+  .repo-card .growth {
+    color: #1a7f37;
+    font-size: 11px;
+    font-weight: 600;
+    background: #dafbe1;
+    border-radius: 10px;
+    padding: 1px 8px;
+  }
+  .repo-card .source-tag {
+    font-size: 10px;
+    color: #656d76;
+    background: #f6f8fa;
+    border-radius: 8px;
+    padding: 1px 6px;
+  }
+  .repo-card .topics {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .repo-card .topic {
+    font-size: 11px;
+    color: #0969da;
+    background: #ddf4ff;
+    border-radius: 10px;
+    padding: 1px 8px;
+  }
+
+  /* 语言分布图 */
+  .lang-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .lang-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lang-bar .lang-name {
+    width: 100px;
+    font-size: 13px;
+    text-align: right;
+  }
+  .lang-bar .bar-track {
+    flex: 1;
+    background: #eaeef2;
+    border-radius: 6px;
+    height: 20px;
+    overflow: hidden;
+  }
+  .lang-bar .bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-size: 11px;
+    color: white;
+    font-weight: 600;
+  }
+
+  .footer {
+    text-align: center;
+    color: #656d76;
+    font-size: 12px;
+    padding: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .repo-grid { grid-template-columns: 1fr; }
+    .stats-bar { gap: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🔥 GitHub AI 热点日报</h1>
+    <div class="date">📅 2026-12-18 · 自动监控 · 数据来源：GitHub Trending + Search API</div>
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="num">100</div>
+        <div class="label">追踪项目</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">20</div>
+        <div class="label">Trending 热门</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">20</div>
+        <div class="label">本周升星</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">13.3w</div>
+        <div class="label">平均 Star</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">
+      🔥 Trending 热门
+      <span class="count">20 个项目</span>
+    </div>
+    <p style="font-size:13px;color:#656d76;margin-bottom:16px;">GitHub Trending 本周/今日升星最快的 AI 项目</p>
+    <div class="repo-grid">
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/mattpocock/skills" target="_blank">mattpocock/skills</a></div>
+        <div class="desc">Skills for Real Engineers. Straight from my .agents directory.</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#89e051"></span>Shell</span>
+          <span class="stars">⭐ 35.1w</span>
+          <span class="growth">+6.3k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/obra/superpowers" target="_blank">obra/superpowers</a></div>
+        <div class="desc">An agentic skills framework & software development methodology that works.</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#89e051"></span>Shell</span>
+          <span class="stars">⭐ 34.0w</span>
+          <span class="growth">+3.6k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/NousResearch/hermes-agent" target="_blank">NousResearch/hermes-agent</a></div>
+        <div class="desc">The agent that grows with you</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 27.4w</span>
+          <span class="growth">+4.3k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/DietrichGebert/ponytail" target="_blank">DietrichGebert/ponytail</a></div>
+        <div class="desc">Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+          <span class="stars">⭐ 21.6w</span>
+          <span class="growth">+7.1k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/clash-verge-rev/clash-verge-rev" target="_blank">clash-verge-rev/clash-verge-rev</a></div>
+        <div class="desc">A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+          <span class="stars">⭐ 16.6w</span>
+          <span class="growth">+322 ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/heygen-com/hyperframes" target="_blank">heygen-com/hyperframes</a></div>
+        <div class="desc">Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+          <span class="stars">⭐ 11.0w</span>
+          <span class="growth">+8.4k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/karpathy/autoresearch" target="_blank">karpathy/autoresearch</a></div>
+        <div class="desc">AI agents running research on single-GPU nanochat training automatically</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 10.3w</span>
+          <span class="growth">+658 ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/mermaid-js/mermaid" target="_blank">mermaid-js/mermaid</a></div>
+        <div class="desc">Generation of diagrams like flowcharts or sequence diagrams from text in a similar manner as markdown</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+          <span class="stars">⭐ 9.2w</span>
+          <span class="growth">+43 ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/unslothai/unsloth" target="_blank">unslothai/unsloth</a></div>
+        <div class="desc">Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 8.5w</span>
+          <span class="growth">+1.4k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/apache/superset" target="_blank">apache/superset</a></div>
+        <div class="desc">Apache Superset is a Data Visualization and Data Exploration Platform</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 7.6w</span>
+          <span class="growth">+46 ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/hindsightai/hindsight" target="_blank">hindsightai/hindsight</a></div>
+        <div class="desc">Hindsight: Agent Memory That Learns</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 7.5w</span>
+          <span class="growth">+6.1k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/shanraisshan/claude-code-best-practice" target="_blank">shanraisshan/claude-code-best-practice</a></div>
+        <div class="desc">from vibe coding to agentic engineering - practice makes claude perfect</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#8250df"></span>HTML</span>
+          <span class="stars">⭐ 7.3w</span>
+          <span class="growth">+2.3k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/commaai/openpilot" target="_blank">commaai/openpilot</a></div>
+        <div class="desc">openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 6.5w</span>
+          <span class="growth">+775 ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/MemPalace/mempalace" target="_blank">MemPalace/mempalace</a></div>
+        <div class="desc">The best-benchmarked open-source AI memory system. And it's free.</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 6.1w</span>
+          <span class="growth">+20 ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/shiyu-coder/Kronos" target="_blank">shiyu-coder/Kronos</a></div>
+        <div class="desc">Kronos: A Foundation Model for the Language of Financial Markets</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 5.0w</span>
+          <span class="growth">+1.4k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/mksglu/context-mode" target="_blank">mksglu/context-mode</a></div>
+        <div class="desc">Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+          <span class="stars">⭐ 4.2w</span>
+          <span class="growth">+6.5k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/aquasecurity/trivy" target="_blank">aquasecurity/trivy</a></div>
+        <div class="desc">Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#00ADD8"></span>Go</span>
+          <span class="stars">⭐ 4.1w</span>
+          <span class="growth">+588 ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/anthropics/knowledge-work-plugins" target="_blank">anthropics/knowledge-work-plugins</a></div>
+        <div class="desc">Open source repository of plugins primarily intended for knowledge workers to use in Claude Cowork</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 3.8w</span>
+          <span class="growth">+134 ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/openai/skills" target="_blank">openai/skills</a></div>
+        <div class="desc">Skills Catalog for Codex</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 3.0w</span>
+          <span class="growth">+1.0k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/mastra-ai/mastra" target="_blank">mastra-ai/mastra</a></div>
+        <div class="desc">Mastra is the modern TypeScript framework for AI-powered applications and agents.</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+          <span class="stars">⭐ 3.0w</span>
+          <span class="growth">+24 ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">
+      ⚡ 本周升星最快
+      <span class="count">20 个项目</span>
+    </div>
+    <p style="font-size:13px;color:#656d76;margin-bottom:16px;">近期 Star 增长最快的 AI 项目（基于历史数据增量）</p>
+    <div class="repo-grid">
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/ccch1mneyyy/dsh-Go" target="_blank">ccch1mneyyy/dsh-Go</a></div>
+        <div class="desc">dsh-go — DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。</div>
+        <div class="topics"><span class="topic">ai-agent</span><span class="topic">android</span><span class="topic">android-app</span><span class="topic">coding-agent</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#8250df"></span>Dart</span>
+          <span class="stars">⭐ 6.2w</span>
+          <span class="growth">+1.6w ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/twobirdsfly/Hentai-Park" target="_blank">twobirdsfly/Hentai-Park</a></div>
+        <div class="desc">跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+          <span class="stars">⭐ 1.9w</span>
+          <span class="growth">+1.3w ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/BitterSecurity/Decepticon" target="_blank">BitterSecurity/Decepticon</a></div>
+        <div class="desc">Autonomous Hacking Agent for Red Team</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 1.9w</span>
+          <span class="growth">+8.5k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/heygen-com/hyperframes" target="_blank">heygen-com/hyperframes</a></div>
+        <div class="desc">Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+          <span class="stars">⭐ 11.0w</span>
+          <span class="growth">+8.4k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/pingdotgg/t3code" target="_blank">pingdotgg/t3code</a></div>
+        <div class="desc">The best way to control Claude Code, Codex and more from any computer or phone</div>
+        <div class="topics"><span class="topic">agent-orchestration</span><span class="topic">agents</span><span class="topic">ai</span><span class="topic">chatgpt</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+          <span class="stars">⭐ 10.4w</span>
+          <span class="growth">+7.5k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/DietrichGebert/ponytail" target="_blank">DietrichGebert/ponytail</a></div>
+        <div class="desc">Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.</div>
+        <div class="topics"><span class="topic">agent-skills</span><span class="topic">ai-agents</span><span class="topic">claude</span><span class="topic">claude-code</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+          <span class="stars">⭐ 21.6w</span>
+          <span class="growth">+6.5k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/mksglu/context-mode" target="_blank">mksglu/context-mode</a></div>
+        <div class="desc">Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+          <span class="stars">⭐ 4.2w</span>
+          <span class="growth">+6.5k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/mattpocock/skills" target="_blank">mattpocock/skills</a></div>
+        <div class="desc">Skills for Real Engineers. Straight from my .agents directory.</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#89e051"></span>Shell</span>
+          <span class="stars">⭐ 35.1w</span>
+          <span class="growth">+6.3k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/hindsightai/hindsight" target="_blank">hindsightai/hindsight</a></div>
+        <div class="desc">Hindsight: Agent Memory That Learns</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 7.5w</span>
+          <span class="growth">+6.1k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/magnitudedev/magnitude" target="_blank">magnitudedev/magnitude</a></div>
+        <div class="desc">Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+          <span class="stars">⭐ 2.2w</span>
+          <span class="growth">+5.8k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/langbot-app/LangBot" target="_blank">langbot-app/LangBot</a></div>
+        <div class="desc">AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 2.6w</span>
+          <span class="growth">+4.4k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/obra/superpowers" target="_blank">obra/superpowers</a></div>
+        <div class="desc">An agentic skills framework & software development methodology that works.</div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">brainstorming</span><span class="topic">coding</span><span class="topic">obra</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#89e051"></span>Shell</span>
+          <span class="stars">⭐ 34.0w</span>
+          <span class="growth">+3.6k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/NousResearch/hermes-agent" target="_blank">NousResearch/hermes-agent</a></div>
+        <div class="desc">The agent that grows with you</div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">ai-agent</span><span class="topic">ai-agents</span><span class="topic">anthropic</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 27.4w</span>
+          <span class="growth">+3.4k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank">deepseek-ai/deepseek-harness</a></div>
+        <div class="desc">DeepSeek Harness: Everything is a Plugin.</div>
+        <div class="topics"><span class="topic">ai-agents</span><span class="topic">cordis</span><span class="topic">dsh</span><span class="topic">dsh-plugin</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+          <span class="stars">⭐ 29.7w</span>
+          <span class="growth">+3.4k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/affaan-m/ECC" target="_blank">affaan-m/ECC</a></div>
+        <div class="desc">The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.</div>
+        <div class="topics"><span class="topic">ai-agents</span><span class="topic">anthropic</span><span class="topic">claude</span><span class="topic">claude-code</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+          <span class="stars">⭐ 32.4w</span>
+          <span class="growth">+3.2k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank">nextlevelbuilder/ui-ux-pro-max-skill</a></div>
+        <div class="desc">An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.</div>
+        <div class="topics"><span class="topic">ai-skills</span><span class="topic">antigravity</span><span class="topic">claude</span><span class="topic">claude-code</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 16.5w</span>
+          <span class="growth">+2.6k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/pbakaus/impeccable" target="_blank">pbakaus/impeccable</a></div>
+        <div class="desc">The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.</div>
+        <div class="topics"><span class="topic">agent-skills</span><span class="topic">ai</span><span class="topic">anti-slop</span><span class="topic">design</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+          <span class="stars">⭐ 12.8w</span>
+          <span class="growth">+2.5k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/jesdga95/basalt" target="_blank">jesdga95/basalt</a></div>
+        <div class="desc">Local inference engine optimized for NVIDIA Blackwell</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+          <span class="stars">⭐ 8.1k</span>
+          <span class="growth">+2.5k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/openai/plugins" target="_blank">openai/plugins</a></div>
+        <div class="desc">OpenAI Plugins</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+          <span class="stars">⭐ 1.2w</span>
+          <span class="growth">+2.4k ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/Graphify-Labs/graphify" target="_blank">Graphify-Labs/graphify</a></div>
+        <div class="desc">Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.</div>
+        <div class="topics"><span class="topic">ai-agents</span><span class="topic">antigravity</span><span class="topic">ast</span><span class="topic">claude-code</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 16.2w</span>
+          <span class="growth">+2.4k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">
+      🤖 LLM / Agent
+      <span class="count">20 个项目</span>
+    </div>
+    <p style="font-size:13px;color:#656d76;margin-bottom:16px;">大语言模型、Agent 框架、RAG、提示工程</p>
+    <div class="repo-grid">
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/openclaw/openclaw" target="_blank">openclaw/openclaw</a></div>
+        <div class="desc">The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 </div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">assistant</span><span class="topic">crustacean</span><span class="topic">molty</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+          <span class="stars">⭐ 39.6w</span>
+          <span class="growth">+373 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/mattpocock/skills" target="_blank">mattpocock/skills</a></div>
+        <div class="desc">Skills for Real Engineers. Straight from my .agents directory.</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#89e051"></span>Shell</span>
+          <span class="stars">⭐ 35.1w</span>
+          <span class="growth">+6.3k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/obra/superpowers" target="_blank">obra/superpowers</a></div>
+        <div class="desc">An agentic skills framework & software development methodology that works.</div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">brainstorming</span><span class="topic">coding</span><span class="topic">obra</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#89e051"></span>Shell</span>
+          <span class="stars">⭐ 34.0w</span>
+          <span class="growth">+3.6k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/affaan-m/ECC" target="_blank">affaan-m/ECC</a></div>
+        <div class="desc">The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.</div>
+        <div class="topics"><span class="topic">ai-agents</span><span class="topic">anthropic</span><span class="topic">claude</span><span class="topic">claude-code</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+          <span class="stars">⭐ 32.4w</span>
+          <span class="growth">+3.2k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank">deepseek-ai/deepseek-harness</a></div>
+        <div class="desc">DeepSeek Harness: Everything is a Plugin.</div>
+        <div class="topics"><span class="topic">ai-agents</span><span class="topic">cordis</span><span class="topic">dsh</span><span class="topic">dsh-plugin</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+          <span class="stars">⭐ 29.7w</span>
+          <span class="growth">+3.4k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/NousResearch/hermes-agent" target="_blank">NousResearch/hermes-agent</a></div>
+        <div class="desc">The agent that grows with you</div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">ai-agent</span><span class="topic">ai-agents</span><span class="topic">anthropic</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 27.4w</span>
+          <span class="growth">+3.4k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/anomalyco/opencode" target="_blank">anomalyco/opencode</a></div>
+        <div class="desc">The open source coding agent.</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+          <span class="stars">⭐ 23.4w</span>
+          <span class="growth">+1.5k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/firecrawl/firecrawl" target="_blank">firecrawl/firecrawl</a></div>
+        <div class="desc">Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.</div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">ai-agents</span><span class="topic">ai-crawler</span><span class="topic">ai-scraping</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+          <span class="stars">⭐ 22.1w</span>
+          <span class="growth">+2.2k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/DietrichGebert/ponytail" target="_blank">DietrichGebert/ponytail</a></div>
+        <div class="desc">Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.</div>
+        <div class="topics"><span class="topic">agent-skills</span><span class="topic">ai-agents</span><span class="topic">claude</span><span class="topic">claude-code</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+          <span class="stars">⭐ 21.6w</span>
+          <span class="growth">+6.5k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/n8n-io/n8n" target="_blank">n8n-io/n8n</a></div>
+        <div class="desc">Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.</div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">apis</span><span class="topic">automation</span><span class="topic">cli</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+          <span class="stars">⭐ 21.5w</span>
+          <span class="growth">+663 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/anthropics/skills" target="_blank">anthropics/skills</a></div>
+        <div class="desc">Public repository for Agent Skills</div>
+        <div class="topics"><span class="topic">agent-skills</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 20.9w</span>
+          
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/microsoft/markitdown" target="_blank">microsoft/markitdown</a></div>
+        <div class="desc">Python tool for converting files and office documents to Markdown.</div>
+        <div class="topics"><span class="topic">autogen</span><span class="topic">autogen-extension</span><span class="topic">langchain</span><span class="topic">markdown</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 20.3w</span>
+          <span class="growth">+730 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/ultraworkers/claw-code" target="_blank">ultraworkers/claw-code</a></div>
+        <div class="desc">An agent-managed museum exhibit, built in Rust with Gajae-Code / LazyCodex — developed and maintained with no human intervention.</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+          <span class="stars">⭐ 19.4w</span>
+          
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/ollama/ollama" target="_blank">ollama/ollama</a></div>
+        <div class="desc">Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.</div>
+        <div class="topics"><span class="topic">deepseek</span><span class="topic">gemma</span><span class="topic">glm</span><span class="topic">go</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#00ADD8"></span>Go</span>
+          <span class="stars">⭐ 19.1w</span>
+          <span class="growth">+610 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/Significant-Gravitas/AutoGPT" target="_blank">Significant-Gravitas/AutoGPT</a></div>
+        <div class="desc">AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.</div>
+        <div class="topics"><span class="topic">agentic-ai</span><span class="topic">agentic-workflow</span><span class="topic">agents</span><span class="topic">ai</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 18.9w</span>
+          <span class="growth">+145 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/f/prompts.chat" target="_blank">f/prompts.chat</a></div>
+        <div class="desc">f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.</div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">artificial-intelligence</span><span class="topic">awesome-list</span><span class="topic">chatgpt</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#8250df"></span>MDX</span>
+          <span class="stars">⭐ 18.0w</span>
+          <span class="growth">+398 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/huggingface/transformers" target="_blank">huggingface/transformers</a></div>
+        <div class="desc">🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. </div>
+        <div class="topics"><span class="topic">audio</span><span class="topic">deep-learning</span><span class="topic">deepseek</span><span class="topic">gemma</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 17.0w</span>
+          <span class="growth">+198 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/clash-verge-rev/clash-verge-rev" target="_blank">clash-verge-rev/clash-verge-rev</a></div>
+        <div class="desc">A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+          <span class="stars">⭐ 16.6w</span>
+          <span class="growth">+322 ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank">nextlevelbuilder/ui-ux-pro-max-skill</a></div>
+        <div class="desc">An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.</div>
+        <div class="topics"><span class="topic">ai-skills</span><span class="topic">antigravity</span><span class="topic">claude</span><span class="topic">claude-code</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 16.5w</span>
+          <span class="growth">+2.6k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/langgenius/dify" target="_blank">langgenius/dify</a></div>
+        <div class="desc">Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.</div>
+        <div class="topics"><span class="topic">agent</span><span class="topic">agentic-ai</span><span class="topic">agentic-framework</span><span class="topic">agentic-workflow</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 16.3w</span>
+          <span class="growth">+408 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">
+      🎨 AIGC 生成式
+      <span class="count">20 个项目</span>
+    </div>
+    <p style="font-size:13px;color:#656d76;margin-bottom:16px;">图像/视频/3D/音乐生成、Stable Diffusion 等</p>
+    <div class="repo-grid">
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/langflow-ai/langflow" target="_blank">langflow-ai/langflow</a></div>
+        <div class="desc">Langflow is a powerful tool for building and deploying AI-powered agents and workflows.</div>
+        <div class="topics"><span class="topic">agents</span><span class="topic">chatgpt</span><span class="topic">generative-ai</span><span class="topic">large-language-models</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 15.7w</span>
+          <span class="growth">+124 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/Comfy-Org/ComfyUI" target="_blank">Comfy-Org/ComfyUI</a></div>
+        <div class="desc">The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.</div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">comfy</span><span class="topic">comfyui</span><span class="topic">python</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 15.2w</span>
+          <span class="growth">+915 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/langchain-ai/langchain" target="_blank">langchain-ai/langchain</a></div>
+        <div class="desc">The agent engineering platform.</div>
+        <div class="topics"><span class="topic">agents</span><span class="topic">ai</span><span class="topic">ai-agents</span><span class="topic">anthropic</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 15.1w</span>
+          <span class="growth">+269 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/shadcn-ui/ui" target="_blank">shadcn-ui/ui</a></div>
+        <div class="desc">Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.</div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">base-ui</span><span class="topic">components</span><span class="topic">gen-ui</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+          <span class="stars">⭐ 13.1w</span>
+          <span class="growth">+428 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/microsoft/generative-ai-for-beginners" target="_blank">microsoft/generative-ai-for-beginners</a></div>
+        <div class="desc">21 Lessons, Get Started Building with Generative AI </div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">azure</span><span class="topic">chatgpt</span><span class="topic">dall-e</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#DA5B0B"></span>Jupyter Notebook</span>
+          <span class="stars">⭐ 12.6w</span>
+          <span class="growth">+392 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/rasbt/LLMs-from-scratch" target="_blank">rasbt/LLMs-from-scratch</a></div>
+        <div class="desc">Implement a ChatGPT-like LLM in PyTorch from scratch, step by step</div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">artificial-intelligence</span><span class="topic">attention-mechanism</span><span class="topic">deep-learning</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#DA5B0B"></span>Jupyter Notebook</span>
+          <span class="stars">⭐ 11.0w</span>
+          <span class="growth">+297 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/OpenMontageInc/OpenMontage" target="_blank">OpenMontageInc/OpenMontage</a></div>
+        <div class="desc">Create and edit videos with AI agents. OpenMontage is an open-source video production system that turns plain-language prompts into complete videos, from scripting and animation to voiceovers, editing and final rendering.</div>
+        <div class="topics"><span class="topic">agent</span><span class="topic">agentic-ai</span><span class="topic">ai</span><span class="topic">claude</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 8.9w</span>
+          <span class="growth">+2.4k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/unslothai/unsloth" target="_blank">unslothai/unsloth</a></div>
+        <div class="desc">Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.</div>
+        <div class="topics"><span class="topic">agent</span><span class="topic">ai</span><span class="topic">chatgpt</span><span class="topic">deepseek</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 8.5w</span>
+          <span class="growth">+1.2k ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank">rohitg00/ai-engineering-from-scratch</a></div>
+        <div class="desc">Learn AI Engineering! Learn it. Build it. Ship it for others.</div>
+        <div class="topics"><span class="topic">agents</span><span class="topic">ai</span><span class="topic">ai-agents</span><span class="topic">ai-engineering</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 8.4w</span>
+          <span class="growth">+470 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/microsoft/ai-agents-for-beginners" target="_blank">microsoft/ai-agents-for-beginners</a></div>
+        <div class="desc">18 Lessons to Get Started Building AI Agents</div>
+        <div class="topics"><span class="topic">agentic-ai</span><span class="topic">agentic-framework</span><span class="topic">agentic-rag</span><span class="topic">ai-agents</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#DA5B0B"></span>Jupyter Notebook</span>
+          <span class="stars">⭐ 8.3w</span>
+          <span class="growth">+624 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/apache/superset" target="_blank">apache/superset</a></div>
+        <div class="desc">Apache Superset is a Data Visualization and Data Exploration Platform</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 7.6w</span>
+          <span class="growth">+46 ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/asgeirtj/system_prompts_leaks" target="_blank">asgeirtj/system_prompts_leaks</a></div>
+        <div class="desc">Leaked system prompts of ChatGPT, Claude, Gemini and more. The hidden system prompt of every popular chatbot, in full, every version since May 2025. Also Anthropic Claude Code, OpenAI Codex, Google Antigravity, xAI Grok, Meta Muse, Moonshot Kimi, Alibaba Qwen, Z.ai GLM ZCode, MiniMax, Cursor, Perplexity, DeepSeek and 30+ others. Updated daily.</div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">ai-agents</span><span class="topic">ai-prompts</span><span class="topic">anthropic</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+          <span class="stars">⭐ 7.5w</span>
+          <span class="growth">+384 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/mudler/LocalAI" target="_blank">mudler/LocalAI</a></div>
+        <div class="desc">LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video - on any hardware. No GPU required.</div>
+        <div class="topics"><span class="topic">agents</span><span class="topic">ai</span><span class="topic">api</span><span class="topic">audio-generation</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#00ADD8"></span>Go</span>
+          <span class="stars">⭐ 5.1w</span>
+          <span class="growth">+126 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/LibreChat-AI/LibreChat" target="_blank">LibreChat-AI/LibreChat</a></div>
+        <div class="desc">The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models & more. Features Agents, Subagents, MCP, Skills, Artifacts, Code Interpreter, Web Search, Memory, Projects, Scheduled Chats, Agent Channels, multimodal chat, Voice & Image Generation, and secure multi-user access. Every AI for Everyone.</div>
+        <div class="topics"><span class="topic">agentic-ai</span><span class="topic">ai</span><span class="topic">ai-agents</span><span class="topic">anthropic</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+          <span class="stars">⭐ 4.8w</span>
+          <span class="growth">+232 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/langchain-ai/langgraph" target="_blank">langchain-ai/langgraph</a></div>
+        <div class="desc">Build resilient agents.</div>
+        <div class="topics"><span class="topic">agents</span><span class="topic">ai</span><span class="topic">ai-agents</span><span class="topic">chatgpt</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 4.6w</span>
+          <span class="growth">+290 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/huggingface/diffusers" target="_blank">huggingface/diffusers</a></div>
+        <div class="desc">🤗 Diffusers: State-of-the-art diffusion models for image, video, and audio generation in PyTorch.</div>
+        <div class="topics"><span class="topic">deep-learning</span><span class="topic">diffusion</span><span class="topic">flux</span><span class="topic">image-generation</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 3.5w</span>
+          <span class="growth">+42 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/invoke-ai/InvokeAI" target="_blank">invoke-ai/InvokeAI</a></div>
+        <div class="desc">Invoke is a leading creative engine that uses image and video generation models to empower professionals, artists, and enthusiasts to generate and create visual media using the latest AI-driven technologies. The solution offers an industry-leading application interface, and serves as the foundation for multiple commercial products.</div>
+        <div class="topics"><span class="topic">ai-art</span><span class="topic">artificial-intelligence</span><span class="topic">generative-art</span><span class="topic">image-generation</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+          <span class="stars">⭐ 2.9w</span>
+          <span class="growth">+51 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/openvinotoolkit/openvino" target="_blank">openvinotoolkit/openvino</a></div>
+        <div class="desc">OpenVINO™ is an open source toolkit for optimizing and deploying AI inference</div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">computer-vision</span><span class="topic">deep-learning</span><span class="topic">deploy-ai</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+          <span class="stars">⭐ 1.4w</span>
+          <span class="growth">+45 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/Acly/krita-ai-diffusion" target="_blank">Acly/krita-ai-diffusion</a></div>
+        <div class="desc">Streamlined interface for generating images with AI in Krita. Inpaint and outpaint with optional text prompt, no tweaking required.</div>
+        <div class="topics"><span class="topic">generative-ai</span><span class="topic">krita-plugin</span><span class="topic">stable-diffusion</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 1.1w</span>
+          <span class="growth">+33 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/anhao/ai-pose-gallery-zh" target="_blank">anhao/ai-pose-gallery-zh</a></div>
+        <div class="desc">Open-source AI Character Reference Workbench (React/TS/Cloudflare Workers) & ComfyUI Custom Node Plugin — Pose, Costume & Portrait 3-in-1 studio with OpenAI GPT Image, Gemini, PixAI & ComfyUI support (中文 / EN / ไทย)</div>
+        <div class="topics"><span class="topic">ai-art</span><span class="topic">chinese</span><span class="topic">cloudflare-pages</span><span class="topic">cloudflare-workers</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+          <span class="stars">⭐ 1.1w</span>
+          <span class="growth">+152 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">
+      🔧 ML 工具 / 框架
+      <span class="count">20 个项目</span>
+    </div>
+    <p style="font-size:13px;color:#656d76;margin-bottom:16px;">ML 框架、训练工具、推理引擎、向量数据库</p>
+    <div class="repo-grid">
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/tensorflow/tensorflow" target="_blank">tensorflow/tensorflow</a></div>
+        <div class="desc">An Open Source Machine Learning Framework for Everyone</div>
+        <div class="topics"><span class="topic">deep-learning</span><span class="topic">deep-neural-networks</span><span class="topic">distributed</span><span class="topic">machine-learning</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+          <span class="stars">⭐ 20.0w</span>
+          
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/f/prompts.chat" target="_blank">f/prompts.chat</a></div>
+        <div class="desc">f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.</div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">artificial-intelligence</span><span class="topic">awesome-list</span><span class="topic">chatgpt</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#8250df"></span>MDX</span>
+          <span class="stars">⭐ 18.0w</span>
+          <span class="growth">+398 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/huggingface/transformers" target="_blank">huggingface/transformers</a></div>
+        <div class="desc">🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. </div>
+        <div class="topics"><span class="topic">audio</span><span class="topic">deep-learning</span><span class="topic">deepseek</span><span class="topic">gemma</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 17.0w</span>
+          <span class="growth">+198 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/Comfy-Org/ComfyUI" target="_blank">Comfy-Org/ComfyUI</a></div>
+        <div class="desc">The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.</div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">comfy</span><span class="topic">comfyui</span><span class="topic">python</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 15.2w</span>
+          <span class="growth">+915 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/rasbt/LLMs-from-scratch" target="_blank">rasbt/LLMs-from-scratch</a></div>
+        <div class="desc">Implement a ChatGPT-like LLM in PyTorch from scratch, step by step</div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">artificial-intelligence</span><span class="topic">attention-mechanism</span><span class="topic">deep-learning</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#DA5B0B"></span>Jupyter Notebook</span>
+          <span class="stars">⭐ 11.0w</span>
+          <span class="growth">+297 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/pytorch/pytorch" target="_blank">pytorch/pytorch</a></div>
+        <div class="desc">Tensors and Dynamic neural networks in Python with strong GPU acceleration</div>
+        <div class="topics"><span class="topic">autograd</span><span class="topic">deep-learning</span><span class="topic">gpu</span><span class="topic">machine-learning</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 10.6w</span>
+          <span class="growth">+113 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/karpathy/autoresearch" target="_blank">karpathy/autoresearch</a></div>
+        <div class="desc">AI agents running research on single-GPU nanochat training automatically</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 10.3w</span>
+          <span class="growth">+658 ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/vllm-project/vllm" target="_blank">vllm-project/vllm</a></div>
+        <div class="desc">A high-throughput and memory-efficient inference and serving engine for LLMs</div>
+        <div class="topics"><span class="topic">amd</span><span class="topic">blackwell</span><span class="topic">cuda</span><span class="topic">deepseek</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 9.9w</span>
+          <span class="growth">+395 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/microsoft/ML-For-Beginners" target="_blank">microsoft/ML-For-Beginners</a></div>
+        <div class="desc">12 weeks, 26 lessons, 52 quizzes, classic Machine Learning for all</div>
+        <div class="topics"><span class="topic">data-science</span><span class="topic">education</span><span class="topic">machine-learning</span><span class="topic">machine-learning-algorithms</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#DA5B0B"></span>Jupyter Notebook</span>
+          <span class="stars">⭐ 9.3w</span>
+          <span class="growth">+140 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/opencv/opencv" target="_blank">opencv/opencv</a></div>
+        <div class="desc">Open Source Computer Vision Library</div>
+        <div class="topics"><span class="topic">c-plus-plus</span><span class="topic">computer-vision</span><span class="topic">deep-learning</span><span class="topic">image-processing</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+          <span class="stars">⭐ 9.2w</span>
+          <span class="growth">+105 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/Developer-Y/cs-video-courses" target="_blank">Developer-Y/cs-video-courses</a></div>
+        <div class="desc">List of Computer Science courses with video lectures.</div>
+        <div class="topics"><span class="topic">algorithms</span><span class="topic">bioinformatics</span><span class="topic">computational-biology</span><span class="topic">computational-physics</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#8250df"></span>Unknown</span>
+          <span class="stars">⭐ 8.5w</span>
+          <span class="growth">+42 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank">rohitg00/ai-engineering-from-scratch</a></div>
+        <div class="desc">Learn AI Engineering! Learn it. Build it. Ship it for others.</div>
+        <div class="topics"><span class="topic">agents</span><span class="topic">ai</span><span class="topic">ai-agents</span><span class="topic">ai-engineering</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 8.4w</span>
+          <span class="growth">+470 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/tesseract-ocr/tesseract" target="_blank">tesseract-ocr/tesseract</a></div>
+        <div class="desc">Tesseract Open Source OCR Engine (main repository)</div>
+        <div class="topics"><span class="topic">hacktoberfest</span><span class="topic">lstm</span><span class="topic">machine-learning</span><span class="topic">ocr</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+          <span class="stars">⭐ 7.8w</span>
+          <span class="growth">+76 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/microsoft/AI-For-Beginners" target="_blank">microsoft/AI-For-Beginners</a></div>
+        <div class="desc">12 Weeks, 24 Lessons, AI for All!</div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">artificial-intelligence</span><span class="topic">cnn</span><span class="topic">computer-vision</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#DA5B0B"></span>Jupyter Notebook</span>
+          <span class="stars">⭐ 7.2w</span>
+          <span class="growth">+253 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/Mintplex-Labs/anything-llm" target="_blank">Mintplex-Labs/anything-llm</a></div>
+        <div class="desc">Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience </div>
+        <div class="topics"><span class="topic">agent-computer</span><span class="topic">agent-harness</span><span class="topic">agent-orchestration</span><span class="topic">agentic-ai</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+          <span class="stars">⭐ 6.9w</span>
+          <span class="growth">+256 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/keras-team/keras" target="_blank">keras-team/keras</a></div>
+        <div class="desc">Deep Learning for humans</div>
+        <div class="topics"><span class="topic">data-science</span><span class="topic">deep-learning</span><span class="topic">jax</span><span class="topic">machine-learning</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 6.4w</span>
+          <span class="growth">+18 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/ultralytics/ultralytics" target="_blank">ultralytics/ultralytics</a></div>
+        <div class="desc">Ultralytics YOLO27, YOLO26, YOLO11, YOLOv8 — object detection, instance segmentation, semantic segmentation, image classification, pose estimation, object tracking</div>
+        <div class="topics"><span class="topic">computer-vision</span><span class="topic">deep-learning</span><span class="topic">image-classification</span><span class="topic">instance-segmentation</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 6.4w</span>
+          <span class="growth">+151 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/MemPalace/mempalace" target="_blank">MemPalace/mempalace</a></div>
+        <div class="desc">The best-benchmarked open-source AI memory system. And it's free.</div>
+        
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 6.1w</span>
+          <span class="growth">+20 ⭐</span>
+          <span class="source-tag">Trending</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/meilisearch/meilisearch" target="_blank">meilisearch/meilisearch</a></div>
+        <div class="desc">A lightning-fast search engine API bringing AI-powered hybrid search to your sites and applications.</div>
+        <div class="topics"><span class="topic">ai</span><span class="topic">api</span><span class="topic">app-search</span><span class="topic">database</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+          <span class="stars">⭐ 6.0w</span>
+          <span class="growth">+49 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+      <div class="repo-card">
+        <div class="name"><a href="https://github.com/ultralytics/yolov5" target="_blank">ultralytics/yolov5</a></div>
+        <div class="desc">Ultralytics YOLOv5 in PyTorch for object detection, instance segmentation, classification, training, and export.</div>
+        <div class="topics"><span class="topic">computer-vision</span><span class="topic">coreml</span><span class="topic">deep-learning</span><span class="topic">image-classification</span></div>
+        <div class="meta">
+          <span class="lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+          <span class="stars">⭐ 5.8w</span>
+          <span class="growth">+2 ⭐</span>
+          <span class="source-tag">Search</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📊 语言分布</div>
+    <div class="lang-chart">
+      <div class="lang-bar">
+        <span class="lang-name">Python</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:100%;background:#3572A5">43</div>
+        </div>
+      </div>
+      <div class="lang-bar">
+        <span class="lang-name">TypeScript</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:39%;background:#3178c6">17</div>
+        </div>
+      </div>
+      <div class="lang-bar">
+        <span class="lang-name">JavaScript</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:23%;background:#f1e05a">10</div>
+        </div>
+      </div>
+      <div class="lang-bar">
+        <span class="lang-name">Shell</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:13%;background:#89e051">6</div>
+        </div>
+      </div>
+      <div class="lang-bar">
+        <span class="lang-name">Jupyter Notebook</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:13%;background:#DA5B0B">6</div>
+        </div>
+      </div>
+      <div class="lang-bar">
+        <span class="lang-name">Rust</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:11%;background:#dea584">5</div>
+        </div>
+      </div>
+      <div class="lang-bar">
+        <span class="lang-name">C++</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:11%;background:#f34b7d">5</div>
+        </div>
+      </div>
+      <div class="lang-bar">
+        <span class="lang-name">Go</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:6%;background:#00ADD8">3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Generated by GitHub AI Monitor · 2026-12-18</p>
+    <p>数据来源：GitHub Trending Page + GitHub Search API</p>
+  </div>
+</div>
+</body>
+</html>
